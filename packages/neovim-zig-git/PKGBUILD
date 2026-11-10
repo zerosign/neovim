@@ -1,7 +1,7 @@
 # Maintainer: zerosign
 _pkgname=neovim
 pkgname="$_pkgname-zig-git"
-pkgver=0.13.0.r1864.g86a8176897
+pkgver=0.13.0.r2075.gd045886fb3
 pkgrel=1
 pkgdesc='Neovim built with Zig: static dependencies and native optimizations'
 arch=(x86_64)
