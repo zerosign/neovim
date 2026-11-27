@@ -584,6 +584,8 @@ pub fn build(b: *std.Build) !void {
         "-std=gnu99",
         "-DZIG_BUILD",
         "-D_GNU_SOURCE",
+        "-fno-plt",
+        "-fno-semantic-interposition",
         if (optimize == .fast or optimize == .small) "-DNDEBUG" else "",
         if (support_unittests) "-DUNIT_TESTING" else "",
         if (use_luajit) "" else "-DNVIM_VENDOR_BIT",

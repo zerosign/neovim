@@ -87,7 +87,8 @@ pub fn add_lua_modules(
     const flags = [_][]const u8{
         // Standard version used in Lua Makefile
         "-std=gnu99",
-        if (is_nlua0) "-DNVIM_NLUA0" else "",
+        "-fno-plt",
+        if (is_nlua0) "-DNVIM_NLUA0" else "-DNDEBUG",
     };
 
     mod.addCSourceFiles(.{

@@ -1460,11 +1460,16 @@ void addfile(garray_T *gap, char *f, int flags)
   FileInfo file_info;
 
   // if the file/dir/link doesn't exist, may not add it
-  if (!(flags & EW_NOTFOUND)
-      && ((flags & EW_ALLLINKS)
-          ? !os_fileinfo_link(f, &file_info)
-          : !os_path_exists(f))) {
-    return;
+  if (!(flags & EW_NOTFOUND)) {
+    const bool ok = (flags & EW_ALLLINKS)
+                    ? os_fileinfo_link(f, &file_info)
+                    : os_fileinfo(f, &file_info);
+    if (!ok) {
+      return;
+    }
+    isdir = S_ISDIR(file_info.stat.st_mode);
+  } else {
+    isdir = os_isdir(f);
   }
 
 #ifdef FNAME_ILLEGAL
@@ -1474,7 +1479,6 @@ void addfile(garray_T *gap, char *f, int flags)
   }
 #endif
 
-  isdir = os_isdir(f);
   if ((isdir && !(flags & EW_DIR)) || (!isdir && !(flags & EW_FILE))) {
     return;
   }
